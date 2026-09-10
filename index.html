@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>For Alveera 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Poppins,system-ui,sans-serif;
+background:linear-gradient(135deg,#ffc1df 0%,#e8c9ff 48%,#ffd4e9 100%);
+color:#5f275b;overflow:hidden}
+.bg span{position:fixed;bottom:-50px;font-size:24px;opacity:.75;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(92vw,460px);min-height:650px;border:1px solid #ffffffaa;border-radius:34px;
+background:#ffffff45;backdrop-filter:blur(14px);box-shadow:0 20px 70px #7f3d7a35;
+padding:42px 25px 28px;text-align:center;position:relative}
+.top{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#793e86;font-weight:600}
+.title{font-size:42px;line-height:1.1;margin:30px 0 16px;font-weight:700;color:#6c2966}
+.title span{background:linear-gradient(90deg,#df397f,#8c3fd0);-webkit-background-clip:text;color:transparent}
+.text{font-size:16px;line-height:1.75;margin:0 auto;max-width:360px;color:#733f70}
+button{font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:999px;padding:15px 30px;margin:10px;
+transition:transform .2s,box-shadow .2s}
+.next,.yes{color:white;background:linear-gradient(90deg,#ec3d83,#9c42d9);box-shadow:0 10px 25px #a52c7d45}
+.no{color:#7d477c;background:#ffffff88;border:2px solid #9951a0}
+button:active{transform:scale(.96)}
+.page{display:none;animation:in .45s ease}.page.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.icon{font-size:62px;margin:10px}
+.heart{font-size:72px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.dodge{animation:dodge .55s ease}
+@keyframes dodge{0%{transform:translate(0)}20%{transform:translate(90px,-35px) rotate(-8deg)}
+40%{transform:translate(-100px,20px) rotate(8deg)}60%{transform:translate(70px,55px) rotate(-6deg)}
+80%{transform:translate(-55px,-25px) rotate(5deg)}100%{transform:translate(0)}}
+.note{font-size:13px;margin-top:25px;color:#8b5a86}
+.choice{margin-top:28px}
+.final{font-family:Georgia,serif;font-size:58px;color:#d52f76;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="bg">
+<span style="left:5%;animation-duration:8s">💗</span><span style="left:16%;animation-duration:11s">✨</span>
+<span style="left:29%;animation-duration:9s">💕</span><span style="left:43%;animation-duration:13s">🌸</span>
+<span style="left:58%;animation-duration:10s">💖</span><span style="left:72%;animation-duration:12s">✨</span>
+<span style="left:88%;animation-duration:9s">💗</span>
+</div>
+<div class="wrap"><main class="card">
+
+<section id="p1" class="page active">
+<div class="top">A little surprise for you</div>
+<div class="icon">💌</div>
+<h1 class="title">Welcome<br><span>Beautiful</span> 💗</h1>
+<p class="text">Alveera, you found something I made especially for you... 🥹<br>Ready for the next little secret?</p>
+<button class="next" onclick="show(2)">Click to Next →</button>
+</section>
+
+<section id="p2" class="page">
+<div class="top">Just one thing...</div>
+<div class="icon">🌷</div>
+<h1 class="title">Alveera,</h1>
+<p class="text">You're not just another notification on my phone.<br><br>
+Somehow, seeing your name pop up makes my day a little better. 💗</p>
+<button class="next" onclick="show(3)">One more thing →</button>
+</section>
+
+<section id="p3" class="page">
+<div class="top">A small question</div>
+<div class="icon">👑</div>
+<h1 class="title">Will you be<br><span>mine?</span> 💗</h1>
+<p class="text">There's only one honest answer here —<br>the other one is a little shy and doesn't want to be picked. 🙈</p>
+<div class="choice">
+<button class="no" id="noBtn" onclick="nope()">No</button>
+<button class="yes" onclick="yes()">Yes 💗</button>
+</div>
+<div id="hint" class="note">The universe is quietly hoping you click Yes. ✨</div>
+</section>
+
+<section id="p4" class="page">
+<div class="top">You made my heart happy</div>
+<div class="heart">💗</div>
+<div class="final">I Love You</div>
+<p class="text">Okay... I was secretly hoping you'd choose that. 🥹💕<br>
+Thank you for making this little moment special.</p>
+<div class="icon">🌸💞🌸</div>
+<h2 style="margin-top:12px;color:#7b326e">Thanks Alveera 💗</h2>
+</section>
+
+</main></div>
+<script>
+function show(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const p=document.getElementById('p'+n);p.classList.add('active');
+}
+function nope(){
+ const b=document.getElementById('noBtn');
+ b.classList.remove('dodge'); void b.offsetWidth; b.classList.add('dodge');
+ document.getElementById('hint').textContent="Oops 😭 No button is feeling a little shy... try Yes 💗";
+}
+function yes(){show(4)}
+</script>
+</body>
+</html>
